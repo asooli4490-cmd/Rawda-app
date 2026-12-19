@@ -6,35 +6,35 @@
     <title>إدارة المعتمرين</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f172a; padding: 16px; color: #e2e8f0; }
-        .container { max-width: 640px; margin: 0 auto; width: 100%; }
-        h1 { text-align: center; color: #38bdf8; margin-bottom: 20px; font-size: 1.5rem; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0d1b2a; padding: 16px; color: #e0e1dd; }
+        .container { max-width: 600px; margin: 0 auto; width: 100%; }
+        h1 { text-align: center; color: #778da9; margin-bottom: 20px; font-size: 1.5rem; }
+        
+        .export-card { background: #1b263b; padding: 16px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #415a77; }
+        .export-card label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: #e0e1dd; }
+        .export-card input { width: 100%; padding: 12px; border: 1px solid #415a77; border-radius: 8px; margin-bottom: 12px; font-size: 1rem; font-family: inherit; background: #0d1b2a; color: #fff; }
+        .export-card button { width: 100%; padding: 12px; background: #415a77; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .export-card button:hover { background: #778da9; color: #0d1b2a; }
 
-        .export-card { background: #1e293b; padding: 16px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #334155; }
-        .export-card label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: #cbd5e1; }
-        .export-card input { width: 100%; padding: 12px; border: 1px solid #475569; background: #0f172a; color: #fff; border-radius: 8px; margin-bottom: 12px; font-size: 1rem; font-family: inherit; }
-        .export-card button { width: 100%; padding: 12px; background: #0284c7; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
-        .export-card button:hover { background: #0369a1; }
-
-        .group-card { background: #1e293b; border-radius: 12px; overflow: hidden; margin-bottom: 16px; border: 1px solid #334155; border-top: 4px solid #38bdf8; }
-        .group-header { padding: 12px 16px; background: #162032; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
-        .group-header h3 { font-size: 1rem; color: #f8fafc; }
-        .badge { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
-
-        .member-item { padding: 12px 16px; border-bottom: 1px solid #293548; display: flex; flex-direction: column; gap: 4px; }
+        .group-card { background: #1b263b; border-radius: 12px; overflow: hidden; margin-bottom: 16px; border-top: 4px solid #778da9; border-left: 1px solid #415a77; border-right: 1px solid #415a77; border-bottom: 1px solid #415a77; }
+        .group-header { padding: 12px 16px; background: #14213d; border-bottom: 1px solid #415a77; display: flex; justify-content: space-between; align-items: center; }
+        .group-header h3 { font-size: 1rem; color: #fff; }
+        .badge { background: #415a77; color: #fff; padding: 4px 8px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        
+        .member-item { padding: 12px 16px; border-bottom: 1px solid #2b3a55; display: flex; flex-direction: column; gap: 4px; }
         .member-item:last-child { border-bottom: none; }
         .member-top { display: flex; justify-content: space-between; align-items: center; }
-        .member-name { font-weight: 600; font-size: 1rem; color: #f1f5f9; }
-        .member-time { font-size: 0.85rem; color: #cbd5e1; background: #334155; padding: 2px 8px; border-radius: 6px; }
-        .member-sub { font-size: 0.85rem; color: #94a3b8; }
+        .member-name { font-weight: 600; font-size: 1rem; color: #fff; }
+        .member-time { font-size: 0.85rem; color: #e0e1dd; background: #0d1b2a; padding: 2px 8px; border-radius: 6px; border: 1px solid #415a77; }
+        .member-sub { font-size: 0.85rem; color: #a9bcd0; }
 
-        .loading { text-align: center; padding: 36px; color: #94a3b8; font-size: 1.05rem; background: #1e293b; border-radius: 12px; border: 1px solid #334155; }
+        .loading { text-align: center; padding: 40px; color: #a9bcd0; font-size: 1.1rem; }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>إدارة المعتمرين</h1>
-
+        
         <div class="export-card">
             <label for="exportDate">تصدير كشف المعتمرين إلى PDF:</label>
             <input type="date" id="exportDate">
@@ -47,7 +47,7 @@
     </div>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXaii9_tpFhgDW6EdKP4hCaebi2oCCp-Ce72Fd5P_2pZGRmNDQl3fb31LCDVtRQgcW/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxaQAypuPJylU6k4Ggqz41eFlvyGuzzDBhGSWx_C0ZNQT0FnlypTOeAhHRO52i58mM/exec';
 
         window.onload = function() {
             document.getElementById('exportDate').valueAsDate = new Date();
@@ -56,13 +56,19 @@
 
         function loadData() {
             fetch(SCRIPT_URL + '?action=getData')
-                .then(response => response.json())
+                .then(response => {
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    return response.json();
+                })
                 .then(data => {
-                    renderGroups(data.grouped || []);
+                    if (data.status === 'error') {
+                        throw new Error(data.message || 'خطأ من السكربت');
+                    }
+                    renderGroups(data.grouped);
                 })
                 .catch(error => {
                     console.error('Error loading data:', error);
-                    document.getElementById('app').innerHTML = '<div class="loading" style="color: #f87171;">تعذر جلب البيانات. تأكد من أن doGet في Apps Script يدعم ?action=getData وأن الوصول مضبوط على Anyone.</div>';
+                    document.getElementById('app').innerHTML = '<div class="loading" style="color: #ff6b6b;">تعذر جلب البيانات: ' + error.message + '</div>';
                 });
         }
 
@@ -79,18 +85,20 @@
                     <div class="group-card">
                         <div class="group-header">
                             <h3>المجموعة ${g.groupNumber}</h3>
-                            <span class="badge">${g.type}</span>
+                            <span class="badge">${g.type || '-'}</span>
                         </div>
                         <div class="members">
                 `;
-                (g.members || []).forEach(m => {
+                g.members.forEach(m => {
                     html += `
                         <div class="member-item">
                             <div class="member-top">
                                 <span class="member-name">${m.name}</span>
                                 <span class="member-time">الوقت: ${m.bookingTime || '-'}</span>
                             </div>
-                            <div class="member-sub">جواز: ${m.passport || '-'}</div>
+                            <div class="member-sub">
+                                جواز: ${m.passport || '-'}
+                            </div>
                         </div>
                     `;
                 });
@@ -110,8 +118,8 @@
             fetch(SCRIPT_URL + '?action=getPilgrimsByDate&date=' + encodeURIComponent(dateVal))
                 .then(response => response.json())
                 .then(data => {
-                    const pilgrims = data.pilgrims || [];
-                    if (pilgrims.length === 0) {
+                    const pilgrims = data.pilgrims;
+                    if (!pilgrims || pilgrims.length === 0) {
                         alert('لا يوجد معتمرين مسجلين لهذا التاريخ');
                         return;
                     }
@@ -129,7 +137,7 @@
                 tableRows += `
                     <tr>
                         <td>${p.groupNumber || '-'}</td>
-                        <td>${p.name}</td>
+                        <td>${p.name || '-'}</td>
                         <td>${p.gender || '-'}</td>
                         <td>${p.passport || '-'}</td>
                         <td>${p.bookingTime || '-'}</td>
@@ -143,12 +151,12 @@
                     <meta charset="UTF-8">
                     <title>كشف المعتمرين - ${date}</title>
                     <style>
-                        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; direction: rtl; padding: 30px; color: #111; }
-                        h1 { text-align: center; color: #0284c7; border-bottom: 2px solid #0284c7; padding-bottom: 10px; }
-                        .date-sub { text-align: center; font-size: 1.1rem; margin-bottom: 20px; color: #555; }
+                        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; direction: rtl; padding: 30px; color: #333; }
+                        h1 { text-align: center; color: #0d1b2a; border-bottom: 2px solid #0d1b2a; padding-bottom: 10px; }
+                        .date-sub { text-align: center; font-size: 1.2rem; margin-bottom: 20px; color: #666; }
                         table { width: 100%; border-collapse: collapse; margin-top: 10px; }
                         th, td { border: 1px solid #ccc; padding: 10px; text-align: right; }
-                        th { background-color: #f1f5f9; font-weight: bold; }
+                        th { background-color: #f2f2f2; color: #333; font-weight: bold; }
                     </style>
                 </head>
                 <body>
@@ -173,6 +181,7 @@
             const printWindow = window.open('', '_blank');
             printWindow.document.write(htmlContent);
             printWindow.document.close();
+
             setTimeout(() => {
                 printWindow.focus();
                 printWindow.print();
